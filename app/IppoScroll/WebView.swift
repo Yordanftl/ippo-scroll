@@ -30,6 +30,7 @@ struct WebView: UIViewRepresentable {
         webView.navigationDelegate = context.coordinator
         webView.uiDelegate = context.coordinator
         webView.allowsBackForwardNavigationGestures = true
+        webView.allowsLinkPreview = false
         webView.load(URLRequest(url: URL(string: "https://www.instagram.com/")!))
         return webView
     }
@@ -51,6 +52,15 @@ struct WebView: UIViewRepresentable {
                 return
             }
             let host = url.host ?? ""
+            let scheme = url.scheme ?? ""
+            // Swallow silent attempts to bounce the user into the App Store
+            // or the native Instagram app — that's what makes it feel like
+            // a browser.
+            if scheme == "itms" || scheme == "itms-apps" || scheme == "instagram"
+                || host == "apps.apple.com" || host == "itunes.apple.com" {
+                decisionHandler(.cancel)
+                return
+            }
             if url.scheme == "about"
                 || host.hasSuffix("instagram.com")
                 || host.hasSuffix("cdninstagram.com") {

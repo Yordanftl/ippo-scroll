@@ -44,6 +44,13 @@
     }
     #ippo-blocked .ippo-blocked-title { font-size: 22px; font-weight: 700; }
     #ippo-blocked .ippo-blocked-sub { font-size: 14px; color: #a8a8a8; max-width: 320px; }
+
+    /* App-store nags: banners/dialogs pushing the native app */
+    .ippo-app-banner, .ippo-app-dialog { display: none !important; }
+
+    /* Native-app feel: no text selection / callouts, except in inputs */
+    body { -webkit-user-select: none; -webkit-touch-callout: none; }
+    input, textarea, [contenteditable] { -webkit-user-select: text !important; }
   `;
   const style = document.createElement("style");
   style.textContent = CSS;
@@ -103,6 +110,34 @@
   function scan() {
     if (settings.hideStories) markStoryTrays();
     if (settings.hideReels) markReelsShelves();
+    markAppNags();
+  }
+
+  /* "Open in App" banners and App-Store dialogs: find links to the App
+   * Store, mark their banner-sized container, and auto-dismiss dialogs
+   * that push the native app. */
+  function markAppNags() {
+    const links = document.querySelectorAll(
+      'a[href*="apps.apple.com"], a[href*="itunes.apple.com"], a[href*="/download"]'
+    );
+    for (const a of links) {
+      const dialog = a.closest('div[role="dialog"]');
+      if (dialog) {
+        dialog.classList.add("ippo-app-dialog");
+        continue;
+      }
+      let el = a.parentElement;
+      let depth = 0;
+      while (el && el !== document.body && depth < 6) {
+        if (el.querySelector("main") || el.querySelector("article")) break;
+        if (el.offsetHeight > 0 && el.offsetHeight <= 220) {
+          el.classList.add("ippo-app-banner");
+          break;
+        }
+        el = el.parentElement;
+        depth++;
+      }
+    }
   }
 
   /* Stories tray: canvas gradient rings around story avatars — the

@@ -86,7 +86,10 @@ const PROBE = `JSON.stringify({
   normalArticle: getComputedStyle(document.getElementById('normal-article')).display,
   tray: getComputedStyle(document.getElementById('tray')).display,
   trayMarked: document.getElementById('tray').classList.contains('ippo-story-tray'),
-  shelf: getComputedStyle(document.getElementById('shelf')).display
+  shelf: getComputedStyle(document.getElementById('shelf')).display,
+  appBanner: getComputedStyle(document.getElementById('appbanner')).display,
+  appBannerMarked: document.getElementById('appbanner').classList.contains('ippo-app-banner'),
+  appDialog: getComputedStyle(document.getElementById('appdialog')).display
 })`;
 
 const results = [];
@@ -108,6 +111,8 @@ check("reel article hidden", s.reelArticle === "none");
 check("normal article visible", s.normalArticle !== "none");
 check("story tray marked + hidden", s.trayMarked && s.tray === "none");
 check("reels shelf hidden", s.shelf === "none");
+check("app-store banner marked + hidden", s.appBannerMarked && s.appBanner === "none");
+check("app-store dialog auto-dismissed", s.appDialog === "none");
 
 // --- Phase 2: native toggle OFF -> window.ippoSet (WebView.updateUIView path) ---
 await evalPage(`window.ippoSet({hideReels:false, hideStories:false})`);
