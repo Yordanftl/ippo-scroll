@@ -12,7 +12,44 @@
 		1A0000000000000000000012 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000022 /* WebView.swift */; };
 		1A0000000000000000000013 /* inject.js in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000023 /* inject.js */; };
 		1A0000000000000000000014 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000024 /* Assets.xcassets */; };
+		1A0000000000000000000015 /* ScreenTimeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000025 /* ScreenTimeManager.swift */; };
+		1A0000000000000000000016 /* ShieldConfig.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 2B0000000000000000000001 /* ShieldConfig.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		1A0000000000000000000017 /* ShieldAction.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 3C0000000000000000000001 /* ShieldAction.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		2B0000000000000000000010 /* ShieldConfigurationExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B0000000000000000000020 /* ShieldConfigurationExtension.swift */; };
+		3C0000000000000000000010 /* ShieldActionExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C0000000000000000000020 /* ShieldActionExtension.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1A0000000000000000000060 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A0000000000000000000002 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2B0000000000000000000004;
+			remoteInfo = ShieldConfig;
+		};
+		1A0000000000000000000061 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A0000000000000000000002 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3C0000000000000000000004;
+			remoteInfo = ShieldAction;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		1A0000000000000000000009 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				1A0000000000000000000016 /* ShieldConfig.appex in Embed App Extensions */,
+				1A0000000000000000000017 /* ShieldAction.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		1A0000000000000000000001 /* IppoScroll.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IppoScroll.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -21,10 +58,33 @@
 		1A0000000000000000000022 /* WebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
 		1A0000000000000000000023 /* inject.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = inject.js; sourceTree = "<group>"; };
 		1A0000000000000000000024 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1A0000000000000000000025 /* ScreenTimeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTimeManager.swift; sourceTree = "<group>"; };
+		1A0000000000000000000026 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1A0000000000000000000027 /* IppoScroll.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = IppoScroll.entitlements; sourceTree = "<group>"; };
+		2B0000000000000000000001 /* ShieldConfig.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShieldConfig.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2B0000000000000000000020 /* ShieldConfigurationExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShieldConfigurationExtension.swift; sourceTree = "<group>"; };
+		2B0000000000000000000021 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		3C0000000000000000000001 /* ShieldAction.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		3C0000000000000000000020 /* ShieldActionExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShieldActionExtension.swift; sourceTree = "<group>"; };
+		3C0000000000000000000021 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		1A0000000000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2B0000000000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3C0000000000000000000003 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -38,6 +98,8 @@
 			isa = PBXGroup;
 			children = (
 				1A0000000000000000000031 /* IppoScroll */,
+				2B0000000000000000000031 /* ShieldConfig */,
+				3C0000000000000000000031 /* ShieldAction */,
 				1A0000000000000000000032 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -48,16 +110,39 @@
 				1A0000000000000000000020 /* IppoScrollApp.swift */,
 				1A0000000000000000000021 /* ContentView.swift */,
 				1A0000000000000000000022 /* WebView.swift */,
+				1A0000000000000000000025 /* ScreenTimeManager.swift */,
 				1A0000000000000000000023 /* inject.js */,
 				1A0000000000000000000024 /* Assets.xcassets */,
+				1A0000000000000000000026 /* Info.plist */,
+				1A0000000000000000000027 /* IppoScroll.entitlements */,
 			);
 			path = IppoScroll;
+			sourceTree = "<group>";
+		};
+		2B0000000000000000000031 /* ShieldConfig */ = {
+			isa = PBXGroup;
+			children = (
+				2B0000000000000000000020 /* ShieldConfigurationExtension.swift */,
+				2B0000000000000000000021 /* Info.plist */,
+			);
+			path = ShieldConfig;
+			sourceTree = "<group>";
+		};
+		3C0000000000000000000031 /* ShieldAction */ = {
+			isa = PBXGroup;
+			children = (
+				3C0000000000000000000020 /* ShieldActionExtension.swift */,
+				3C0000000000000000000021 /* Info.plist */,
+			);
+			path = ShieldAction;
 			sourceTree = "<group>";
 		};
 		1A0000000000000000000032 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				1A0000000000000000000001 /* IppoScroll.app */,
+				2B0000000000000000000001 /* ShieldConfig.appex */,
+				3C0000000000000000000001 /* ShieldAction.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -72,15 +157,52 @@
 				1A0000000000000000000005 /* Sources */,
 				1A0000000000000000000003 /* Frameworks */,
 				1A0000000000000000000006 /* Resources */,
+				1A0000000000000000000009 /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				1A0000000000000000000050 /* PBXTargetDependency */,
+				1A0000000000000000000051 /* PBXTargetDependency */,
 			);
 			name = IppoScroll;
 			productName = IppoScroll;
 			productReference = 1A0000000000000000000001 /* IppoScroll.app */;
 			productType = "com.apple.product-type.application";
+		};
+		2B0000000000000000000004 /* ShieldConfig */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2B0000000000000000000007 /* Build configuration list for PBXNativeTarget "ShieldConfig" */;
+			buildPhases = (
+				2B0000000000000000000005 /* Sources */,
+				2B0000000000000000000003 /* Frameworks */,
+				2B0000000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShieldConfig;
+			productName = ShieldConfig;
+			productReference = 2B0000000000000000000001 /* ShieldConfig.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		3C0000000000000000000004 /* ShieldAction */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3C0000000000000000000007 /* Build configuration list for PBXNativeTarget "ShieldAction" */;
+			buildPhases = (
+				3C0000000000000000000005 /* Sources */,
+				3C0000000000000000000003 /* Frameworks */,
+				3C0000000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShieldAction;
+			productName = ShieldAction;
+			productReference = 3C0000000000000000000001 /* ShieldAction.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -93,6 +215,12 @@
 				LastUpgradeCheck = 1540;
 				TargetAttributes = {
 					1A0000000000000000000004 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+					2B0000000000000000000004 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+					3C0000000000000000000004 = {
 						CreatedOnToolsVersion = 15.4;
 					};
 				};
@@ -111,6 +239,8 @@
 			projectRoot = "";
 			targets = (
 				1A0000000000000000000004 /* IppoScroll */,
+				2B0000000000000000000004 /* ShieldConfig */,
+				3C0000000000000000000004 /* ShieldAction */,
 			);
 		};
 /* End PBXProject section */
@@ -125,6 +255,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		2B0000000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3C0000000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -135,10 +279,40 @@
 				1A0000000000000000000010 /* IppoScrollApp.swift in Sources */,
 				1A0000000000000000000011 /* ContentView.swift in Sources */,
 				1A0000000000000000000012 /* WebView.swift in Sources */,
+				1A0000000000000000000015 /* ScreenTimeManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2B0000000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2B0000000000000000000010 /* ShieldConfigurationExtension.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3C0000000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3C0000000000000000000010 /* ShieldActionExtension.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1A0000000000000000000050 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2B0000000000000000000004 /* ShieldConfig */;
+			targetProxy = 1A0000000000000000000060 /* PBXContainerItemProxy */;
+		};
+		1A0000000000000000000051 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3C0000000000000000000004 /* ShieldAction */;
+			targetProxy = 1A0000000000000000000061 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		1A0000000000000000000040 /* Debug */ = {
@@ -184,14 +358,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = IppoScroll/IppoScroll.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_FILE = IppoScroll/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -199,8 +370,8 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yordanftl.ipposcroll;
-				SDKROOT = iphoneos;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -212,14 +383,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = IppoScroll/IppoScroll.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_FILE = IppoScroll/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -227,9 +395,97 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yordanftl.ipposcroll;
-				SDKROOT = iphoneos;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		2B0000000000000000000042 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = ShieldConfig/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yordanftl.ipposcroll.ShieldConfig;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		2B0000000000000000000043 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = ShieldConfig/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yordanftl.ipposcroll.ShieldConfig;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		3C0000000000000000000042 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = ShieldAction/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yordanftl.ipposcroll.ShieldAction;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		3C0000000000000000000043 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = ShieldAction/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yordanftl.ipposcroll.ShieldAction;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -252,6 +508,24 @@
 			buildConfigurations = (
 				1A0000000000000000000042 /* Debug */,
 				1A0000000000000000000043 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2B0000000000000000000007 /* Build configuration list for PBXNativeTarget "ShieldConfig" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2B0000000000000000000042 /* Debug */,
+				2B0000000000000000000043 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3C0000000000000000000007 /* Build configuration list for PBXNativeTarget "ShieldAction" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3C0000000000000000000042 /* Debug */,
+				3C0000000000000000000043 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

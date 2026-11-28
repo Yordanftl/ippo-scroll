@@ -15,6 +15,20 @@ injection engine that hides Reels and Stories. Your login persists between launc
 
 Changes apply instantly, no reload needed. Links that leave Instagram open in Safari.
 
+## Blocking the real Instagram app
+
+Ippo Scroll can also block the real Instagram app with Apple's Screen Time API —
+the same thing SocialLite does. Tap **Set up** next to "Real Instagram app",
+grant Screen Time permission, and pick Instagram in Apple's app picker. From then
+on, opening the real Instagram app shows an Ippo Scroll shield instead, and the
+button closes it — so the only working Instagram on the phone is the Reels-free
+one in Ippo Scroll.
+
+Heads-up: this uses Apple's Family Controls entitlement. If Xcode refuses to sign
+the app with your free account, that's the restricted-entitlement rule — it needs
+a paid Apple Developer account and Apple's (free) Family Controls entitlement
+approval. The wrapper app itself works either way.
+
 ## Install on your iPhone
 
 1. Open `app/IppoScroll.xcodeproj` in Xcode.
@@ -41,7 +55,11 @@ they get an invite link and install it like a normal app. Builds last 90 days.
   like `/reels/` and `/reel/`, "Reels" shelf headers, canvas story rings), never
   Instagram's obfuscated class names. The native switches call `window.ippoSet`.
 - `app/IppoScroll/ContentView.swift` — the two native switches, persisted with
-  `@AppStorage`.
+  `@AppStorage`, plus the "Real Instagram app" block setup.
+- `app/IppoScroll/ScreenTimeManager.swift` — FamilyControls authorization and the
+  ManagedSettings shield applied to the picked apps.
+- `app/ShieldConfig/` + `app/ShieldAction/` — the two app extensions that draw the
+  shield screen over the blocked app and handle its button.
 
 Heads-up: Instagram changes its markup regularly. If a switch stops catching
 something after an Instagram update, `inject.js` is the place to look.
