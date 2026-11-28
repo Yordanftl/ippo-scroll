@@ -24,30 +24,32 @@ struct ContentView: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 10)
 
-                Divider().padding(.vertical, 8)
+                if ScreenTimeManager.featureEnabled {
+                    Divider().padding(.vertical, 8)
 
-                HStack {
-                    Image(systemName: screenTime.blockEnabled ? "lock.fill" : "lock.open")
-                        .foregroundStyle(screenTime.blockEnabled ? .pink : .secondary)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("Real Instagram app")
-                            .font(.subheadline.weight(.semibold))
-                        Text(statusLine)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                    HStack {
+                        Image(systemName: screenTime.blockEnabled ? "lock.fill" : "lock.open")
+                            .foregroundStyle(screenTime.blockEnabled ? .pink : .secondary)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text("Real Instagram app")
+                                .font(.subheadline.weight(.semibold))
+                            Text(statusLine)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        if screenTime.blockEnabled {
+                            Button("Unblock") { screenTime.blockEnabled = false }
+                                .font(.subheadline)
+                        }
+                        Button(screenTime.blockEnabled ? "Edit" : "Set up") {
+                            Task { await setUpTapped() }
+                        }
+                        .font(.subheadline.weight(.semibold))
                     }
-                    Spacer()
-                    if screenTime.blockEnabled {
-                        Button("Unblock") { screenTime.blockEnabled = false }
-                            .font(.subheadline)
-                    }
-                    Button(screenTime.blockEnabled ? "Edit" : "Set up") {
-                        Task { await setUpTapped() }
-                    }
-                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 10)
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 10)
             }
             .background(.bar)
         }

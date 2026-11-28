@@ -24,10 +24,13 @@ on, opening the real Instagram app shows an Ippo Scroll shield instead, and the
 button closes it — so the only working Instagram on the phone is the Reels-free
 one in Ippo Scroll.
 
-Heads-up: this uses Apple's Family Controls entitlement. If Xcode refuses to sign
-the app with your free account, that's the restricted-entitlement rule — it needs
-a paid Apple Developer account and Apple's (free) Family Controls entitlement
-approval. The wrapper app itself works either way.
+Heads-up: this uses Apple's Family Controls entitlement, which free ("Personal
+Team") accounts cannot sign. The entitlement is currently **disabled** (one line
+in `project.pbxproj`: `CODE_SIGN_ENTITLEMENTS`) so the app runs on a free
+account; the Screen Time code is all still there. To enable: enroll in the paid
+Apple Developer Program, restore `CODE_SIGN_ENTITLEMENTS =
+IppoScroll/IppoScroll.entitlements` in the app target's two build configs, and
+request Apple's Family Controls (Distribution) approval for TestFlight/App Store.
 
 ## Install on your iPhone
 

@@ -9,6 +9,13 @@ import ManagedSettings
 final class ScreenTimeManager: ObservableObject {
     static let shared = ScreenTimeManager()
 
+    /// Master switch for the Screen Time block feature. Requires the
+    /// Family Controls entitlement, which free ("Personal Team") accounts
+    /// cannot sign — so the feature ships disabled. To enable: paid
+    /// developer account, restore CODE_SIGN_ENTITLEMENTS in the app target,
+    /// and flip this to true.
+    static let featureEnabled = false
+
     @Published private(set) var isAuthorized = false
     @Published var blockEnabled: Bool {
         didSet {
@@ -24,12 +31,15 @@ final class ScreenTimeManager: ObservableObject {
     }
     @Published var lastError: String?
 
-    private let store = ManagedSettingsStore(named: ManagedSettingsStore.Name("ipposcroll"))
+    /// Created lazily and only when the feature is enabled — touching
+    /// ManagedSettingsStore without the entitlement spams sandbox errors.
+    private lazy var store = ManagedSettingsStore(named: ManagedSettingsStore.Name("ipposcroll"))
     private static let blockKey = "blockNativeApps"
     private static let selectionKey = "familyActivitySelection"
 
     private init() {
         blockEnabled = UserDefaults.standard.bool(forKey: Self.blockKey)
+        guard Self.featureEnabled else { return }
         if let data = UserDefaults.standard.data(forKey: Self.selectionKey),
            let decoded = try? JSONDecoder().decode(FamilyActivitySelection.self, from: data) {
             selection = decoded
@@ -38,11 +48,13 @@ final class ScreenTimeManager: ObservableObject {
     }
 
     func refreshStatus() async {
+        guard Self.featureEnabled else { return }
         isAuthorized = AuthorizationCenter.shared.authorizationStatus == .approved
         applyShield()
     }
 
     func requestAuthorization() async {
+        guard Self.featureEnabled else { return }
         do {
             try await AuthorizationCenter.shared.requestAuthorization(for: .individual)
             await refreshStatus()
@@ -52,6 +64,7 @@ final class ScreenTimeManager: ObservableObject {
     }
 
     func applyShield() {
+        guard Self.featureEnabled else { return }
         guard blockEnabled, isAuthorized, !selection.applicationTokens.isEmpty else {
             store.shield.applications = nil
             return
