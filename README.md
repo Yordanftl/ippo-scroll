@@ -1,65 +1,71 @@
 # Ippo Scroll
 
-An iOS Safari extension that turns Instagram Reels and Stories on or off.
-Your feed, DMs, search and posting keep working — the doomscroll parts get a toggle.
+An iPhone app that turns Instagram Reels and Stories on or off.
+Your feed, DMs, search and posting keep working — the doomscroll parts get a switch.
 
-Works on `instagram.com` in Safari on iPhone, iPad and Mac.
+It's your own Instagram app: a native SwiftUI shell around instagram.com with an
+injection engine that hides Reels and Stories. Your login persists between launches.
 
-## What the toggles do
+## What the switches do
 
-| Toggle | Hides |
+| Switch | Hides |
 |---|---|
-| Hide Reels | The Reels tab (sidebar / bottom bar), Reels in the feed, "Reels" suggestion shelves, and blanks the `/reels/` page with a notice |
+| Hide Reels | The Reels tab, Reels in the feed, "Reels" suggestion shelves, and blanks the `/reels/` page with a notice |
 | Hide Stories | The story tray at the top of the feed |
 
-Changes apply instantly, no page reload needed.
+Changes apply instantly, no reload needed. Links that leave Instagram open in Safari.
 
 ## Install on your iPhone
 
-1. Open `safari/Ippo Scroll/Ippo Scroll.xcodeproj` in Xcode.
+1. Open `app/IppoScroll.xcodeproj` in Xcode.
 2. In Xcode → Settings → Accounts, sign in with your Apple ID (a free one works).
-3. Select the project → **Ippo Scroll (iOS)** target → Signing & Capabilities → pick your Team.
+3. Select the **IppoScroll** target → Signing & Capabilities → pick your Team.
 4. Plug in your iPhone, select it as the destination, press Run.
-5. On the iPhone: **Settings → Apps → Safari → Extensions → Ippo Scroll** → turn it on and allow it on instagram.com.
-6. Use Instagram at `instagram.com` in Safari. Tap the puzzle-piece icon in the address bar to reach the toggles.
+5. Open Ippo Scroll on the phone, log into Instagram once — you're set.
 
-Note: with a free Apple ID the app stops working after 7 days — just press Run in Xcode again to renew it.
+Note: with a free Apple ID the app stops working after 7 days — press Run in
+Xcode again to renew it.
 
 ## Sharing with friends
 
 The clean way is TestFlight: it needs a paid Apple Developer account ($99/year).
-Archive the app in Xcode, upload to App Store Connect, add your friends as testers —
+Archive the app in Xcode, upload to App Store Connect, add friends as testers —
 they get an invite link and install it like a normal app. Builds last 90 days.
 
 ## How it works
 
-It's a standard WebExtension wrapped as a Safari app extension:
+- `app/IppoScroll/WebView.swift` — WKWebView loading instagram.com, with the
+  injection engine installed at document start and a navigation policy that
+  keeps Instagram in-app and hands external links to Safari.
+- `app/IppoScroll/inject.js` — the engine. Keys on stable signals (href patterns
+  like `/reels/` and `/reel/`, "Reels" shelf headers, canvas story rings), never
+  Instagram's obfuscated class names. The native switches call `window.ippoSet`.
+- `app/IppoScroll/ContentView.swift` — the two native switches, persisted with
+  `@AppStorage`.
 
-- `extension/content.css` hides elements using stable selectors (href patterns like
-  `/reels/` and `/reel/`), never Instagram's obfuscated class names.
-- `extension/content.js` handles the SPA navigation, marks the story tray (found via
-  the canvas gradient rings Instagram draws around avatars) and "Reels" shelves, and
-  listens for toggle changes from storage.
-- `extension/popup.html` is the two-switch popup.
+Heads-up: Instagram changes its markup regularly. If a switch stops catching
+something after an Instagram update, `inject.js` is the place to look.
 
-Heads-up: Instagram changes its markup regularly. If a toggle stops catching
-something after an Instagram update, the selectors in `content.css` / `content.js`
-are the place to look.
+## Also in this repo: the Safari extension
+
+`extension/` + `safari/` hold the original Safari Web Extension version (same
+engine, works in Safari instead of its own app). Kept in case you ever want it.
 
 ## Development
 
-Run the functional test (loads the extension in headless Chrome for Testing against
-an Instagram-like fixture page and flips the toggles through storage):
+Run the app-engine test (replicates the exact WKUserScript injection and toggle
+path against an Instagram-like fixture page in headless Chrome for Testing):
 
 ```sh
 cd test && python3 -m http.server 8902 &
 CFT_BIN=~/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/"Google Chrome for Testing.app"/Contents/MacOS/"Google Chrome for Testing" \
-EXT_DIR=<copy of extension/ with manifest matches set to http://127.0.0.1/*> \
-PROFILE_DIR=/tmp/ippo-test-profile \
-node test/run-test.mjs
+PROFILE_DIR=/tmp/ippo-app-test-profile \
+node test/run-app-test.mjs
 ```
 
-Regenerate the Xcode project after changing files in `extension/`:
+The extension version has its own harness: `test/run-test.mjs`.
+
+Regenerate the extension's Xcode project after changing files in `extension/`:
 
 ```sh
 xcrun safari-web-extension-converter extension --app-name "Ippo Scroll" \
