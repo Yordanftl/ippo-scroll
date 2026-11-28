@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- Mimics the stable structural signals of instagram.com that Ippo Scroll
+     keys on: /reels/ nav link, story-tray canvas rings, feed articles with
+     /reel/ links, and a "Reels" suggestion shelf. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>IG fixture</title></head>
+<body>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/reels/" id="nav-reels">Reels</a>
+    <a href="/direct/inbox/">Messages</a>
+  </nav>
+  <main>
+    <div id="tray">
+      <div class="story"><canvas width="60" height="60"></canvas><span>alice</span></div>
+      <div class="story"><canvas width="60" height="60"></canvas><span>bob</span></div>
+      <div class="story"><canvas width="60" height="60"></canvas><span>carol</span></div>
+      <div class="story"><canvas width="60" height="60"></canvas><span>dave</span></div>
+      <div class="story"><canvas width="60" height="60"></canvas><span>erin</span></div>
+    </div>
+    <article id="normal-article">
+      <header>friend.photo</header>
+      <img src="x.jpg" alt="">
+      <section>like comment</section>
+    </article>
+    <article id="reel-article">
+      <a href="/reel/CxYz123/">a reel in the feed</a>
+    </article>
+    <section id="shelf">
+      <h2>Reels</h2>
+      <div>
+        <a href="/reel/a1/">r1</a>
+        <a href="/reel/b2/">r2</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

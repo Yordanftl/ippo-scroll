@@ -1,0 +1,57 @@
+/* Ippo Scroll — element hiding.
+   Everything is gated on classes that content.js sets on <html>,
+   so toggling in the popup is instant (no reload needed). */
+
+/* ---------- Reels ---------- */
+
+/* Reels tab: desktop sidebar, mobile bottom bar, top nav */
+html.ippo-hide-reels a[href^="/reels/"] {
+  display: none !important;
+}
+
+/* Reels posts inside the feed (articles linking to /reel/...) */
+html.ippo-hide-reels article:has(a[href*="/reel/"]) {
+  display: none !important;
+}
+
+/* "Reels" suggestion shelves detected by content.js */
+html.ippo-hide-reels .ippo-reels-shelf {
+  display: none !important;
+}
+
+/* Direct visit to instagram.com/reels/ — blank the app, show notice */
+html.ippo-hide-reels.ippo-on-reels main {
+  display: none !important;
+}
+
+#ippo-blocked {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #000;
+  color: #fafafa;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: center;
+  padding: 24px;
+}
+#ippo-blocked .ippo-blocked-title {
+  font-size: 22px;
+  font-weight: 700;
+}
+#ippo-blocked .ippo-blocked-sub {
+  font-size: 14px;
+  color: #a8a8a8;
+  max-width: 320px;
+}
+
+/* ---------- Stories ---------- */
+
+/* Story tray marked by content.js (canvas-ring heuristic) */
+html.ippo-hide-stories .ippo-story-tray {
+  display: none !important;
+}

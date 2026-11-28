@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Ippo Scroll",
+  "short_name": "Ippo Scroll",
+  "version": "1.0.0",
+  "description": "Turn Instagram Reels and Stories on or off. Keep your feed, DMs and posting — lose the doomscroll.",
+  "permissions": ["storage"],
+  "host_permissions": ["*://*.instagram.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["*://*.instagram.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ippo Scroll"
+  },
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png",
+    "256": "icons/icon-256.png"
+  }
+}
