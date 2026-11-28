@@ -119,6 +119,16 @@
 			path = IppoScroll;
 			sourceTree = "<group>";
 		};
+		1A0000000000000000000032 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000000000000000000001 /* IppoScroll.app */,
+				2B0000000000000000000001 /* ShieldConfig.appex */,
+				3C0000000000000000000001 /* ShieldAction.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		2B0000000000000000000031 /* ShieldConfig */ = {
 			isa = PBXGroup;
 			children = (
@@ -135,16 +145,6 @@
 				3C0000000000000000000021 /* Info.plist */,
 			);
 			path = ShieldAction;
-			sourceTree = "<group>";
-		};
-		1A0000000000000000000032 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				1A0000000000000000000001 /* IppoScroll.app */,
-				2B0000000000000000000001 /* ShieldConfig.appex */,
-				3C0000000000000000000001 /* ShieldAction.appex */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -358,7 +358,6 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = IppoScroll/IppoScroll.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -383,7 +382,6 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = IppoScroll/IppoScroll.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -494,20 +492,20 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		1A0000000000000000000008 /* Build configuration list for PBXProject "IppoScroll" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				1A0000000000000000000040 /* Debug */,
-				1A0000000000000000000041 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		1A0000000000000000000007 /* Build configuration list for PBXNativeTarget "IppoScroll" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1A0000000000000000000042 /* Debug */,
 				1A0000000000000000000043 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1A0000000000000000000008 /* Build configuration list for PBXProject "IppoScroll" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A0000000000000000000040 /* Debug */,
+				1A0000000000000000000041 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
