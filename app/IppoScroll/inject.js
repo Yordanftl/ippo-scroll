@@ -97,6 +97,7 @@
     if (location.pathname !== lastPath) {
       lastPath = location.pathname;
       applyClasses();
+      scheduleScan();
     }
     for (const m of mutations) {
       if (m.addedNodes.length) {
@@ -109,8 +110,34 @@
 
   function scan() {
     if (settings.hideStories) markStoryTrays();
-    if (settings.hideReels) markReelsShelves();
+    if (settings.hideReels) {
+      markReelsShelves();
+      markSingleReelSuggestions();
+    }
     markAppNags();
+  }
+
+  /* Single reel opened from a DM or a link (/reel/<id>/): keep the reel
+   * itself playable, but hide every other reel link's container so the
+   * "Suggested Reels" rail can't pull the user into an endless scroll. */
+  function markSingleReelSuggestions() {
+    if (!location.pathname.startsWith("/reel/")) return;
+    const links = document.querySelectorAll('main a[href^="/reel/"]');
+    for (const a of links) {
+      const href = a.getAttribute("href") || "";
+      if (location.pathname.startsWith(href)) continue; // the reel being watched
+      let el = a.parentElement;
+      let depth = 0;
+      while (el && el !== document.body && depth < 6) {
+        if (el.querySelector("video")) break; // never hide the active player
+        if (el.offsetHeight > 0 && el.offsetHeight <= 500) {
+          el.classList.add("ippo-reels-shelf");
+          break;
+        }
+        el = el.parentElement;
+        depth++;
+      }
+    }
   }
 
   /* "Open in App" banners and App-Store dialogs: find links to the App

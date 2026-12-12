@@ -67,6 +67,17 @@ they get an invite link and install it like a normal app. Builds last 90 days.
 Heads-up: Instagram changes its markup regularly. If a switch stops catching
 something after an Instagram update, `inject.js` is the place to look.
 
+## Version history
+
+- **1.1.0** — Reels opened from DMs or links (`/reel/<id>/`) stay playable, but
+  the "Suggested Reels" rail underneath is hidden so you can watch what a friend
+  sent without getting pulled into an endless scroll. Adds a native "Back to
+  Messages" button, a native top bar with reload + loading indicator, and
+  pull-to-refresh.
+- **1.0.0** — Reels & Stories toggles, app-store banner/dialog blocking, silent
+  interception of native-app redirects, and a Screen Time shield for the real
+  Instagram app (disabled by default pending a paid developer entitlement).
+
 ## Also in this repo: the Safari extension
 
 `extension/` + `safari/` hold the original Safari Web Extension version (same

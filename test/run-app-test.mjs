@@ -135,6 +135,26 @@ check("reels visible on relaunch with toggle off", s.navReels !== "none" && s.re
 check("stories visible on relaunch with toggle off", s.tray !== "none");
 check("no leftover hide classes", !s.cls.includes("ippo-hide"));
 
+// --- Phase 4: single reel opened from DMs (/reel/abc/) with Hide Reels ON ---
+await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: script.result.identifier });
+script = await send("Page.addScriptToEvaluateOnNewDocument", {
+  source: appSource({ hideReels: true, hideStories: true }),
+});
+await navigateAndWait("http://127.0.0.1:8902/reel/abc/");
+const REEL_PROBE = `JSON.stringify({
+  player: getComputedStyle(document.getElementById('player')).display,
+  suggestions: getComputedStyle(document.getElementById('suggestions')).display
+})`;
+s = JSON.parse(await evalPage(REEL_PROBE));
+console.log("single reel page (toggles on):", s);
+check("reel from DM stays playable", s.player !== "none");
+check("suggested reels rail hidden under DM reel", s.suggestions === "none");
+
+await evalPage(`window.ippoSet({hideReels:false})`);
+await sleep(300);
+s = JSON.parse(await evalPage(REEL_PROBE));
+check("suggested reels return when toggle off", s.suggestions !== "none");
+
 ws.close();
 chrome.kill("SIGKILL");
 const failed = results.filter(([, ok]) => !ok).length;

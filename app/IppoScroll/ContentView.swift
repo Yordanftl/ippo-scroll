@@ -5,11 +5,48 @@ struct ContentView: View {
     @AppStorage("hideReels") private var hideReels = true
     @AppStorage("hideStories") private var hideStories = true
     @StateObject private var screenTime = ScreenTimeManager.shared
+    @StateObject private var web = WebController()
     @State private var showPicker = false
 
     var body: some View {
         VStack(spacing: 0) {
-            WebView(hideReels: $hideReels, hideStories: $hideStories)
+            // Native top bar: identity, loading state, manual reload.
+            HStack {
+                Text("Ippo Scroll")
+                    .font(.headline)
+                if web.isLoading {
+                    ProgressView().controlSize(.small)
+                }
+                Spacer()
+                Button { web.reload() } label: {
+                    Image(systemName: "arrow.clockwise")
+                        .font(.body.weight(.semibold))
+                }
+                .disabled(web.isLoading)
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
+            .background(.bar)
+
+            ZStack(alignment: .bottom) {
+                WebView(hideReels: $hideReels, hideStories: $hideStories, controller: web)
+
+                // Watching a reel someone sent in DMs? Offer a native way
+                // back instead of dumping you into suggested reels.
+                if hideReels && web.currentPath.hasPrefix("/reel/") {
+                    Button { web.goBack() } label: {
+                        Label("Back to Messages", systemImage: "chevron.left")
+                            .font(.subheadline.weight(.semibold))
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 10)
+                            .background(.ultraThickMaterial, in: Capsule())
+                            .shadow(radius: 6, y: 2)
+                    }
+                    .padding(.bottom, 20)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+            .animation(.easeInOut(duration: 0.2), value: web.currentPath)
 
             VStack(spacing: 0) {
                 HStack(spacing: 24) {

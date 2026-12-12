@@ -1,18 +1,31 @@
 import SwiftUI
 import WebKit
 
+/// Shared handle so the native top bar can reload the page and react to
+/// navigation (e.g. showing "Back to Messages" on single-reel pages).
+@MainActor
+final class WebController: ObservableObject {
+    weak var webView: WKWebView?
+    @Published var currentPath = "/"
+    @Published var isLoading = true
+
+    func reload() { webView?.reload() }
+    func goBack() { webView?.goBack() }
+}
+
 /// WKWebView pointed at instagram.com with the Ippo Scroll injection
 /// engine installed at document start. Login persists via the default
 /// website data store.
 struct WebView: UIViewRepresentable {
     @Binding var hideReels: Bool
     @Binding var hideStories: Bool
+    @ObservedObject var controller: WebController
 
     private var settingsJSON: String {
         "{\"hideReels\":\(hideReels),\"hideStories\":\(hideStories)}"
     }
 
-    func makeCoordinator() -> Coordinator { Coordinator() }
+    func makeCoordinator() -> Coordinator { Coordinator(controller) }
 
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
@@ -31,6 +44,12 @@ struct WebView: UIViewRepresentable {
         webView.uiDelegate = context.coordinator
         webView.allowsBackForwardNavigationGestures = true
         webView.allowsLinkPreview = false
+
+        let refresh = UIRefreshControl()
+        refresh.addTarget(context.coordinator, action: #selector(Coordinator.pullToRefresh), for: .valueChanged)
+        webView.scrollView.refreshControl = refresh
+
+        controller.webView = webView
         webView.load(URLRequest(url: URL(string: "https://www.instagram.com/")!))
         return webView
     }
@@ -41,6 +60,23 @@ struct WebView: UIViewRepresentable {
     }
 
     final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
+        private let controller: WebController
+
+        init(_ controller: WebController) { self.controller = controller }
+
+        @objc func pullToRefresh(_ sender: UIRefreshControl) {
+            controller.reload()
+        }
+
+        func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+            controller.isLoading = true
+        }
+
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            controller.isLoading = false
+            controller.currentPath = webView.url?.path ?? "/"
+            webView.scrollView.refreshControl?.endRefreshing()
+        }
 
         /// Keep Instagram inside the app; hand everything else to Safari.
         func webView(_ webView: WKWebView,
