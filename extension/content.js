@@ -68,6 +68,7 @@
     if (location.pathname !== lastPath) {
       lastPath = location.pathname;
       applyClasses();
+      scheduleScan();
     }
     for (const m of mutations) {
       if (m.addedNodes.length) {
@@ -80,7 +81,59 @@
 
   function scan() {
     if (settings.hideStories) markStoryTrays();
-    if (settings.hideReels) markReelsShelves();
+    if (settings.hideReels) {
+      markReelsShelves();
+      markSingleReelSuggestions();
+    }
+    markAppNags();
+  }
+
+  /* Single reel opened from a DM or a link (/reel/<id>/): keep the reel
+   * playable, but hide every other reel link's container so the
+   * "Suggested Reels" rail can't pull the user into an endless scroll. */
+  function markSingleReelSuggestions() {
+    if (!location.pathname.startsWith("/reel/")) return;
+    const links = document.querySelectorAll('main a[href^="/reel/"]');
+    for (const a of links) {
+      const href = a.getAttribute("href") || "";
+      if (location.pathname.startsWith(href)) continue;
+      let el = a.parentElement;
+      let depth = 0;
+      while (el && el !== document.body && depth < 6) {
+        if (el.querySelector("video")) break;
+        if (el.offsetHeight > 0 && el.offsetHeight <= 500) {
+          el.classList.add("ippo-reels-shelf");
+          break;
+        }
+        el = el.parentElement;
+        depth++;
+      }
+    }
+  }
+
+  /* "Open in App" banners and App-Store dialogs. */
+  function markAppNags() {
+    const links = document.querySelectorAll(
+      'a[href*="apps.apple.com"], a[href*="itunes.apple.com"], a[href*="/download"]'
+    );
+    for (const a of links) {
+      const dialog = a.closest('div[role="dialog"]');
+      if (dialog) {
+        dialog.classList.add("ippo-app-dialog");
+        continue;
+      }
+      let el = a.parentElement;
+      let depth = 0;
+      while (el && el !== document.body && depth < 6) {
+        if (el.querySelector("main") || el.querySelector("article")) break;
+        if (el.offsetHeight > 0 && el.offsetHeight <= 220) {
+          el.classList.add("ippo-app-banner");
+          break;
+        }
+        el = el.parentElement;
+        depth++;
+      }
+    }
   }
 
   /* Stories tray: Instagram renders a canvas gradient ring around every

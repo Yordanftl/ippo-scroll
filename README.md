@@ -1,92 +1,98 @@
 # Ippo Scroll
 
-An iPhone app that turns Instagram Reels and Stories on or off.
-Your feed, DMs, search and posting keep working — the doomscroll parts get a switch.
+Instagram without Reels and Stories — as a **standalone iPhone app** or a **browser extension**.
 
-It's your own Instagram app: a native SwiftUI shell around instagram.com with an
-injection engine that hides Reels and Stories. Your login persists between launches.
+Instagram doesn't give you a switch for Reels or Stories, and iOS doesn't let one app modify another. Ippo Scroll hides the parts built for endless scrolling while keeping your feed, DMs, search and posting intact. Changes apply instantly, no reload needed.
 
-## What the switches do
+## What it blocks
 
-| Switch | Hides |
+| Feature | What gets hidden |
 |---|---|
-| Hide Reels | The Reels tab, Reels in the feed, "Reels" suggestion shelves, and blanks the `/reels/` page with a notice |
-| Hide Stories | The story tray at the top of the feed |
+| **Reels** | The Reels tab (sidebar / bottom bar), Reels in the feed, "Reels" suggestion shelves, and the `/reels/` page (shows a notice instead) |
+| **Suggested scroll under DM reels** | When someone sends you a reel, the reel still plays — the "Suggested Reels" rail underneath is hidden |
+| **App-store nags** | "Open in App" banners and App-Store redirect dialogs (plus silent interception of native-app redirects in the iOS app) |
+| **Stories** *(optional toggle)* | The story tray at the top of the feed |
 
-Changes apply instantly, no reload needed. Links that leave Instagram open in Safari.
+## Two ways to use it
 
-## Blocking the real Instagram app
+| | Standalone iPhone app | Browser extension |
+|---|---|---|
+| **Where it runs** | Its own app icon on your home screen | Safari on iPhone, iPad & Mac; Chrome / Edge / Brave on desktop |
+| **How you browse** | Instagram inside Ippo Scroll | `instagram.com` in your normal browser |
+| **Controls** | Native switches + top bar + pull-to-refresh | Toolbar popup with two switches |
+| **Extra** | Optional Screen Time shield for the real Instagram app | Zero container setup on desktop Chrome |
 
-Ippo Scroll can also block the real Instagram app with Apple's Screen Time API —
-the same thing SocialLite does. Tap **Set up** next to "Real Instagram app",
-grant Screen Time permission, and pick Instagram in Apple's app picker. From then
-on, opening the real Instagram app shows an Ippo Scroll shield instead, and the
-button closes it — so the only working Instagram on the phone is the Reels-free
-one in Ippo Scroll.
+Everything lives in this repo:
 
-Heads-up: this uses Apple's Family Controls entitlement, which free ("Personal
-Team") accounts cannot sign. The entitlement is currently **disabled** (one line
-in `project.pbxproj`: `CODE_SIGN_ENTITLEMENTS`) so the app runs on a free
-account; the Screen Time code is all still there. To enable: enroll in the paid
-Apple Developer Program, restore `CODE_SIGN_ENTITLEMENTS =
-IppoScroll/IppoScroll.entitlements` in the app target's two build configs, and
-request Apple's Family Controls (Distribution) approval for TestFlight/App Store.
+- `app/` — the standalone iOS app (SwiftUI + WKWebView + injection engine)
+- `extension/` — the browser extension (Manifest V3)
+- `safari/` — the Xcode wrapper that turns `extension/` into a Safari app extension
+- `test/` — automated browser tests for both engines
 
-## Install on your iPhone
+---
+
+## Install as a browser extension
+
+### Option A: Safari (iPhone, iPad, or Mac)
+
+Safari extensions ship inside a small container app. The `safari/` project builds that container for you:
+
+1. Open `safari/Ippo Scroll/Ippo Scroll.xcodeproj` in Xcode.
+2. Sign in with an Apple ID (Xcode → Settings → Accounts; a free one works).
+3. Select the **Ippo Scroll (iOS)** or **Ippo Scroll (macOS)** target → Signing & Capabilities → pick your Team.
+4. **On iPhone/iPad:** select your device and press Run. Then on the device go to **Settings → Apps → Safari → Extensions → Ippo Scroll**, turn it on, and allow it on `instagram.com`.
+5. **On Mac:** press Run (or build & launch the Mac app once). Then in Safari go to **Settings → Extensions → Ippo Scroll**, enable it, and allow it on `instagram.com`.
+6. Visit `instagram.com` in Safari. Open the extension's popup from Safari's extensions menu (puzzle-piece icon) to flip **Hide Reels** and **Hide Stories**.
+
+*With a free Apple ID, the container app needs to be re-run from Xcode every 7 days.*
+
+### Option B: Chrome, Edge, or Brave on desktop (no Xcode)
+
+1. Clone or download this repo and unzip it.
+2. Open your browser's extensions page (`chrome://extensions`, `edge://extensions`, or `brave://extensions`).
+3. Turn on **Developer mode** (top-right corner).
+4. Click **Load unpacked** and select the **`extension`** folder inside the repo (the one containing `manifest.json`).
+5. Pin **Ippo Scroll** to the toolbar and open `instagram.com`. Click the extension icon to toggle Reels and Stories.
+
+---
+
+## Install the standalone iPhone app
 
 1. Open `app/IppoScroll.xcodeproj` in Xcode.
-2. In Xcode → Settings → Accounts, sign in with your Apple ID (a free one works).
+2. Sign in with your Apple ID (a free one works).
 3. Select the **IppoScroll** target → Signing & Capabilities → pick your Team.
 4. Plug in your iPhone, select it as the destination, press Run.
-5. Open Ippo Scroll on the phone, log into Instagram once — you're set.
+5. Open Ippo Scroll, log into Instagram once — you're set.
 
-Note: with a free Apple ID the app stops working after 7 days — press Run in
-Xcode again to renew it.
+*With a free Apple ID the app stops working after 7 days — press Run in Xcode again to renew it. To share with friends, use TestFlight (requires a paid Apple Developer account).*
 
-## Sharing with friends
+### Optional: block the real Instagram app (Screen Time shield)
 
-The clean way is TestFlight: it needs a paid Apple Developer account ($99/year).
-Archive the app in Xcode, upload to App Store Connect, add friends as testers —
-they get an invite link and install it like a normal app. Builds last 90 days.
+Ippo Scroll also includes a Screen Time shield that covers the real Instagram app and points you back to Ippo Scroll (`ScreenTimeManager.swift` + the `ShieldConfig` / `ShieldAction` extensions).
 
-## How it works
+It ships **disabled** because Apple's Family Controls entitlement can't be signed with free accounts. To enable it: enroll in the paid Apple Developer Program, restore `CODE_SIGN_ENTITLEMENTS = IppoScroll/IppoScroll.entitlements` in the app target's build configs, set `ScreenTimeManager.featureEnabled = true`, and request Apple's Family Controls (Distribution) approval if you plan to share via TestFlight.
 
-- `app/IppoScroll/WebView.swift` — WKWebView loading instagram.com, with the
-  injection engine installed at document start and a navigation policy that
-  keeps Instagram in-app and hands external links to Safari.
-- `app/IppoScroll/inject.js` — the engine. Keys on stable signals (href patterns
-  like `/reels/` and `/reel/`, "Reels" shelf headers, canvas story rings), never
-  Instagram's obfuscated class names. The native switches call `window.ippoSet`.
-- `app/IppoScroll/ContentView.swift` — the two native switches, persisted with
-  `@AppStorage`, plus the "Real Instagram app" block setup.
-- `app/IppoScroll/ScreenTimeManager.swift` — FamilyControls authorization and the
-  ManagedSettings shield applied to the picked apps.
-- `app/ShieldConfig/` + `app/ShieldAction/` — the two app extensions that draw the
-  shield screen over the blocked app and handle its button.
-
-Heads-up: Instagram changes its markup regularly. If a switch stops catching
-something after an Instagram update, `inject.js` is the place to look.
+---
 
 ## Version history
 
-- **1.1.0** — Reels opened from DMs or links (`/reel/<id>/`) stay playable, but
-  the "Suggested Reels" rail underneath is hidden so you can watch what a friend
-  sent without getting pulled into an endless scroll. Adds a native "Back to
-  Messages" button, a native top bar with reload + loading indicator, and
-  pull-to-refresh.
-- **1.0.0** — Reels & Stories toggles, app-store banner/dialog blocking, silent
-  interception of native-app redirects, and a Screen Time shield for the real
-  Instagram app (disabled by default pending a paid developer entitlement).
+- **1.1.0** — Reels opened from DMs or links (`/reel/<id>/`) stay playable while the suggested-reels rail underneath is hidden (app + extension). Native top bar, "Back to Messages" button, and pull-to-refresh in the iOS app. Extension parity: app-store banner/dialog blocking.
+- **1.0.0** — Reels & Stories toggles, SPA-aware DOM scanning, and the Screen Time shield code for the real Instagram app.
 
-## Also in this repo: the Safari extension
+## How it works
 
-`extension/` + `safari/` hold the original Safari Web Extension version (same
-engine, works in Safari instead of its own app). Kept in case you ever want it.
+Instagram rotates obfuscated CSS class names constantly, so nothing here depends on them:
 
-## Development
+- **Reels:** hidden via stable URL patterns (`a[href^="/reels/"]`, `article:has(a[href*="/reel/"])`) and visible "Reels" shelf headers.
+- **Stories:** found via the `<canvas>` gradient rings Instagram draws around story avatars; the innermost container holding several rings is the tray.
+- **DM reels:** on `/reel/<id>/` pages, any other `/reel/` link's container gets hidden while the active `<video>` player is left alone.
+- **Toggles:** classes on `<html>` (`extension/content.css` for the extension, injected CSS in `app/IppoScroll/inject.js` for the app) so changes apply instantly.
 
-Run the app-engine test (replicates the exact WKUserScript injection and toggle
-path against an Instagram-like fixture page in headless Chrome for Testing):
+If an Instagram update breaks a rule, the selectors in `extension/content.js` and `app/IppoScroll/inject.js` are the place to look.
+
+## Development & tests
+
+Both engines run in automated tests against Instagram-like fixture pages in headless Chrome for Testing:
 
 ```sh
 cd test && python3 -m http.server 8902 &
@@ -95,9 +101,10 @@ PROFILE_DIR=/tmp/ippo-app-test-profile \
 node test/run-app-test.mjs
 ```
 
-The extension version has its own harness: `test/run-test.mjs`.
+- `test/run-app-test.mjs` — replicates the app's exact WKUserScript injection and `window.ippoSet` toggle path, including the DM-reel page
+- `test/run-test.mjs` — loads the extension (with a temporary localhost match pattern in its manifest) and exercises the storage toggles
 
-Regenerate the extension's Xcode project after changing files in `extension/`:
+Regenerate the Safari Xcode project after changing files in `extension/`:
 
 ```sh
 xcrun safari-web-extension-converter extension --app-name "Ippo Scroll" \

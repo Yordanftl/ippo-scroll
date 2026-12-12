@@ -55,3 +55,10 @@ html.ippo-hide-reels.ippo-on-reels main {
 html.ippo-hide-stories .ippo-story-tray {
   display: none !important;
 }
+
+/* ---------- App-store nags ---------- */
+
+.ippo-app-banner,
+.ippo-app-dialog {
+  display: none !important;
+}
